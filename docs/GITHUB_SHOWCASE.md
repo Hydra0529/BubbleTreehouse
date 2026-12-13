@@ -2,7 +2,7 @@
 
 准备了两个互补入口：GitHub README 的真实截图与 [3 分钟导览](REVIEWER_GUIDE.md)，以及 `showcase/` 静态交互导览。页面使用已有 Android 实际截图，点击浏览六个功能，并将原始模型失败与后端改进分开显示。没有伪装成在线模型聊天，也没有要求面试官先安装 APK。
 
-当前状态：**本地验证完成，GitHub 仓库和 Pages 尚未公开发布**。GitHub 连接可识别账号，但本机 GitHub CLI 的凭据失效，需要重新登录才能推送。没有创建仓库、推送源代码或公开任何模型、数据库和原始答辩资料。
+当前状态：**2026-12-13 已公开发布**。[源码仓库](https://github.com/Hydra0529/BubbleTreehouse)、[在线项目导览](https://hydra0529.github.io/BubbleTreehouse/)和[重建演示版 Release](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)可直接访问。发布副本从经过筛选的文件清单建立新 Git 历史，没有上传私人数据库、权重或原始答辩资料。
 
 已准备 `outputs/github-review/BubbleTreehouse-source-review.zip` 与逐文件校验清单。它不含 Git 历史和被排除的私人文件，方便发布前审阅。可运行 `python scripts/prepare_github.py` 重新生成；已知令牌与私钥模式扫描通过不等于全面的隐私审计。
 
@@ -21,9 +21,9 @@ python -m http.server 8767 --bind 127.0.0.1 --directory outputs/showcase
 
 GitHub 官方说明：Free 账户可在公开仓库使用 Pages。这里采用自定义 Actions 工作流发布静态文件，不需要 GPU；官方文档见 [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)（2026-12-13 核对）。
 
-恢复 GitHub 登录并完成公开文件审核后，将仓库推送到 `main`；在 Settings → Pages → Build and deployment 选择 GitHub Actions，然后运行 `Publish project tour`。工作流只上传 `outputs/showcase`，不会上传整个项目。
+当前仓库已启用 GitHub Actions 作为 Pages 发布源。更新导览源码、后端或文档并推送到 `main` 后，`Publish project tour` 会自动运行；也可手动运行。工作流只上传 `outputs/showcase`，不会上传整个项目。
 
-部署成功后使用 Actions 返回的实际网址，再把该网址加入 README、仓库 About 的 Website 与简历。没有部署成功前，不在材料中写一个猜测的可访问网址。
+部署后的实际网址已写入 README 与仓库 About 的 Website，可将该入口放入简历。源码检查与页面部署记录可在仓库 Actions 中复查。
 
 ## 展示顺序
 
@@ -32,4 +32,4 @@ GitHub 官方说明：Free 账户可在公开仓库使用 Pages。这里采用�
 3. 实际训练配置、数据来源与 loss，及完整模型回复记录。
 4. 原始项目、重建新增功能与未完成计划的边界。
 
-可把调试 APK 放在未来的 GitHub Release，供愿意运行的人选择下载。APK 需要后端；没有常驻服务时，静态导览作为主要入口。当前没有发布 Release 或 APK 下载网址。
+重建演示版 Release 提供云端自动构建的调试 APK 与 SHA-256 校验。APK 需要自行连接后端；没有常驻服务时，静态导览作为主要入口。它不是商店正式签名版本，也不包含模型权重。

@@ -4,7 +4,9 @@
 
 > 根据原项目答辩材料与负责人回忆重新实现。原始代码、550 条训练样本及模型权重已经丢失。本仓库不包含原权重或历史实验结果。默认运行明确标注的规则演示；重建后的 550 条数据适配器已在免费 Colab 完成训练和推理检查，持续部署待 AutoDL 环境验证。
 
-**第一次看项目：** [3 分钟导览](docs/REVIEWER_GUIDE.md) · [真实 App 界面](#应用界面) · [训练记录](docs/FORMAL_RUN.md) · [模型实测原文](docs/CAPABILITY_TEST_20261213.md) · [后端保护实现](docs/CONVERSATION_GUARDS.md)
+**[打开在线项目导览 →](https://hydra0529.github.io/BubbleTreehouse/)**　无需安装，直接浏览真实界面、训练记录和工程改进。
+
+**继续了解：** [3 分钟导览](docs/REVIEWER_GUIDE.md) · [真实 App 界面](#应用界面) · [训练记录](docs/FORMAL_RUN.md) · [模型实测原文](docs/CAPABILITY_TEST_20261213.md) · [后端保护实现](docs/CONVERSATION_GUARDS.md)
 
 原始适配器的 30 条提示词分类中正确 29 条，旧 App 规则为 13 条；[情绪标签修复](docs/EMOTION_LABELS.md)后两组各 30 条回归用例通过。随后增加[会话事实、安全与隐私保护](docs/CONVERSATION_GUARDS.md)，保留模型失败原文并区分后端回答来源。小样本与调试结果不代表临床效果或总体准确率，原适配器没有再次训练。
 
@@ -61,7 +63,7 @@ cd android
 ~~~
 
 APK 位于 android/app/build/outputs/apk/debug/app-debug.apk。
-GitHub Actions 在每次 push/PR 构建并上传 APK artifact，公开 Release 当前尚未发布。
+GitHub Actions 在代码更新时构建并上传 APK artifact。[重建演示版 Release](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)提供调试 APK 和校验文件。APK 需要自行连接后端，不是离线模型应用。
 Linux/macOS 使用 bash ./gradlew assembleDebug。
 
 连接本机服务：
@@ -139,6 +141,6 @@ PPL 的 GPU 计算与人工盲评工具参见 evaluation/ 和 [AutoDL 指南](do
 
 ## 发布状态
 
-当前为本地 Git 仓库，尚未创建或推送 GitHub 公开仓库。
-已准备白名单构建的静态界面导览与 GitHub Pages 工作流，面试官可在浏览器查看真实截图、原模型失败及后端改进，不依赖常驻 GPU。在线地址尚未生成，发布步骤见 [GitHub 展示说明](docs/GITHUB_SHOWCASE.md)。
+已公开发布：[源码仓库](https://github.com/Hydra0529/BubbleTreehouse) · [在线项目导览](https://hydra0529.github.io/BubbleTreehouse/) · [调试 APK](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)。
+面试官可直接查看真实截图、原模型失败及后端改进，不依赖常驻 GPU。在线导览是静态展示，真实模型常驻服务仍待部署。页面由 GitHub Pages 工作流从白名单目录构建，发布流程见 [GitHub 展示说明](docs/GITHUB_SHOWCASE.md)。
 MIT 许可仅适用于仓库代码；原 Logo 属于原项目素材，外部模型与数据遵循各自许可。
