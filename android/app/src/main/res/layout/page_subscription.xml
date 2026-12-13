@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="28dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="订阅服务" android:textSize="26sp" android:textColor="#3700B3" android:layout_marginTop="24dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="尚未开放" android:textSize="20sp" android:layout_marginTop="24dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="订阅与付费渠道是原项目的规划功能。本重建版保留入口，不提供购买、扣费或自动续订。\n\n你可以继续使用演示聊天与历史记录。" android:textSize="16sp" android:lineSpacingExtra="6dp" android:layout_marginTop="16dp"/>
+</LinearLayout>

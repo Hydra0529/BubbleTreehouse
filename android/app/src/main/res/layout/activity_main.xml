@@ -1,0 +1,33 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="8dp">
+            <Button android:id="@+id/menu_button" android:layout_width="52dp" android:layout_height="48dp"
+                android:text="☰" android:textSize="24sp" android:backgroundTint="#FFFFFF"
+                android:contentDescription="@string/menu"/>
+            <TextView android:id="@+id/page_title" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="新对话" android:textSize="21sp" android:textColor="#222222"/>
+            <Button android:id="@+id/new_chat" android:layout_width="56dp" android:layout_height="48dp"
+                android:text="＋" android:textSize="24sp" android:backgroundTint="#FFFFFF" android:contentDescription="新建对话"/>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>
+    <View android:id="@+id/drawer_shade" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#66000000" android:visibility="gone" android:contentDescription="关闭导航菜单"/>
+    <LinearLayout android:id="@+id/drawer" android:layout_width="280dp" android:layout_height="match_parent"
+        android:background="#FFFFFF" android:orientation="vertical" android:padding="20dp" android:visibility="gone"
+        android:elevation="12dp">
+        <ImageView android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/treehouse_logo" android:contentDescription="@string/logo"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="泡泡树屋"
+            android:textColor="#3700B3" android:textSize="23sp" android:paddingTop="12dp" android:paddingBottom="20dp"/>
+        <Button android:id="@+id/nav_chat" android:layout_width="match_parent" android:layout_height="56dp" android:text="聊天"/>
+        <Button android:id="@+id/nav_history" android:layout_width="match_parent" android:layout_height="56dp" android:text="历史记录"/>
+        <Button android:id="@+id/nav_profile" android:layout_width="match_parent" android:layout_height="56dp" android:text="个人中心"/>
+        <Button android:id="@+id/nav_subscription" android:layout_width="match_parent" android:layout_height="56dp" android:text="订阅服务"/>
+        <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="重建演示版 1.0" android:textColor="#777777"/>
+    </LinearLayout>
+</FrameLayout>

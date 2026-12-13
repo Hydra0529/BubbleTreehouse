@@ -1,0 +1,9 @@
+.git
+.venv
+work
+outputs
+android
+data/private
+.env
+*.safetensors
+*.sqlite3*

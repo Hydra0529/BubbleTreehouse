@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <TextView android:id="@+id/mode_banner" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="规则演示 · 当前未连接训练模型" android:textSize="12sp" android:textColor="#5D4977" android:background="#F7F3FC" android:padding="10dp"/>
+    <ScrollView android:id="@+id/chat_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:id="@+id/messages" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"/>
+    </ScrollView>
+    <TextView android:id="@+id/chat_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:textSize="12sp" android:textColor="#666666" android:text="@string/boundary"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom" android:padding="6dp" android:background="#FAFAFA">
+        <EditText android:id="@+id/message_input" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:maxLines="5" android:maxLength="2000" android:hint="@string/input_hint" android:inputType="textCapSentences|textMultiLine" android:autofillHints=""/>
+        <Button android:id="@+id/send_button" android:layout_width="88dp" android:layout_height="48dp" android:layout_marginLeft="6dp" android:text="@string/send" android:textColor="#FFFFFF" android:background="@drawable/button_purple"/>
+    </LinearLayout>
+</LinearLayout>

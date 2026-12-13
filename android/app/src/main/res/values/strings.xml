@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">泡泡树屋</string>
+    <string name="send">发送</string>
+    <string name="input_hint">输入消息</string>
+    <string name="welcome">给情绪一个可以停靠的地方</string>
+    <string name="demo_notice">重建演示版 · 无需注册\n账号系统尚未开放。进入后使用匿名演示身份，消息保存在你连接的后端。</string>
+    <string name="boundary">一般情绪支持，不替代心理诊断、治疗或紧急服务。</string>
+    <string name="menu">打开导航菜单</string>
+    <string name="logo">泡泡树屋标志</string>
+</resources>

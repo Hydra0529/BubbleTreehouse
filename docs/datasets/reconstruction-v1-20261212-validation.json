@@ -1,0 +1,15 @@
+{
+  "rows_verified": 738,
+  "train_rows": 550,
+  "validation_rows": 76,
+  "test_rows": 112,
+  "full_template_matches_training_encoding": true,
+  "source_groups_disjoint": true,
+  "overlength_rows": 0,
+  "empty_or_unmasked_targets": 0,
+  "duplicate_or_jaccard_0_8_rows": [],
+  "max_tokens_cap": 512,
+  "checks": "Actual tokenizer + official template; compared against train_lora.encode_example for every row.",
+  "clinical_review": false,
+  "formal_training_started": false
+}

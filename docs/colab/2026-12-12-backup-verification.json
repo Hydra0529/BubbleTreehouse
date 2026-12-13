@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-12-11T16:04:06.795679+00:00",
+  "archive_path": "outputs/BubbleTreehouse_Colab_smoke.zip",
+  "archive_bytes": 11365834,
+  "archive_sha256": "7cff5ecd191011c7d07e0baa1868181230d5ac26d9feff032dadcc8f6809a155",
+  "extracted_path": "outputs/colab-smoke-20261211",
+  "zip_crc_ok": true,
+  "report_matches_observed_colab_output": true,
+  "adapter_hashes_match_observed_colab_output": true,
+  "adapter_r": 8,
+  "adapter_alpha": 8,
+  "adapter_targets": [
+    "q_proj",
+    "v_proj"
+  ],
+  "file_count": 8,
+  "note": "NEW two-example/two-step smoke adapter only. Not the original lost weights or a formally trained model."
+}

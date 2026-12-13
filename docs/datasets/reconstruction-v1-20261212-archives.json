@@ -1,0 +1,12 @@
+[
+  {
+    "file": "outputs\\BubbleTreehouse-training-data-v1.zip",
+    "bytes": 186756,
+    "sha256": "d86466e12d770e2d6b006ab06df434b9a6acf63dfcfeb0c04aa3eeddc5277de9"
+  },
+  {
+    "file": "outputs\\BubbleTreehouse-heldout-test-v1.zip",
+    "bytes": 52586,
+    "sha256": "270bd0f6418392b9e69ebd2600001e1a683160eec2bb5948a38d4631261aa3a8"
+  }
+]

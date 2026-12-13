@@ -1,0 +1,7 @@
+# Library versions observed in the completed 550-row / 8-epoch Colab run.
+# Runtime provided torch 2.14.1+cu130 on Tesla T4; install an appropriate
+# PyTorch/CUDA build for the target machine separately. No local GPU assumed.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.50.2

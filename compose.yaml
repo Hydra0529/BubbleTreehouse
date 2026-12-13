@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - history:/app/work
+    environment:
+      CHAT_MODE: mock
+volumes:
+  history:

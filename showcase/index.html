@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="泡泡树屋：Kotlin Android 与 Qwen2.5-VL-7B 情绪支持项目的真实界面、训练记录及工程改进。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>泡泡树屋 · 项目导览</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="evidence.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#tour">跳到界面导览</a>
+  <header class="wrap topbar"><a class="brand" href="#">泡泡树屋<span>Bubble Treehouse</span></a><nav aria-label="页面导航"><a href="#tour">应用界面</a><a href="#engineering">工程改进</a><a href="#evidence">训练实证</a></nav></header>
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro"><p class="eyebrow">ANDROID / FASTAPI / QWEN · 重建版本</p><h1 id="title">给情绪一个<br>可以停靠的地方。</h1><p class="lede">泡泡树屋是一款原生 Android 情绪支持应用。手机通过网络连接后端，后端管理会话、情绪参考与安全边界，再调用云端语言模型。</p><p class="stack">Kotlin + XML <span>/</span> FastAPI + SQLite <span>/</span> Transformers + PEFT</p><div class="actions"><a class="primary" href="#tour">浏览真实界面 <span aria-hidden="true">↓</span></a><a id="repo-link" class="secondary" href="#evidence">查看项目证据</a></div><p class="context">这里是项目导览，没有在线咨询或模型输入框。无需登录、安装 App 或下载 7B 权重。</p></div>
+      <figure class="hero-figure"><img src="assets/02-chat.png" width="1080" height="1920" alt="Android 原生聊天界面，顶部明确标注规则演示、当前未连接训练模型"><figcaption>重建 App 实际运行截图 · 规则演示</figcaption></figure>
+    </section>
+    <section id="tour" class="tour-band"><div class="wrap tour-layout"><div><p class="eyebrow">01 / THE APP</p><h2>从进入树屋，<br>到继续一段对话。</h2><p>六个界面对应实际的 Android 应用。点击步骤查看原始截图与已实现的功能。</p><div id="screen-tabs" class="steps" role="tablist" aria-label="界面步骤"></div><p class="small">截图采集于第一版，情绪标签文案在后续版本已更新。订阅与付费服务仍未开放。</p></div><div class="screen-view"><figure><img id="screen" src="assets/01-login.png" width="1080" height="1920" alt="匿名演示入口"><figcaption id="screen-caption" aria-live="polite"></figcaption></figure><div class="screen-controls"><button id="previous" aria-label="上一个界面">←</button><span id="screen-counter">1 / 6</span><button id="next" aria-label="下一个界面">→</button></div></div></div></section>
+    <section id="engineering" class="wrap section"><p class="eyebrow">02 / ENGINEERING</p><h2>把失败案例，变成可验证的改进。</h2><p class="section-intro">真实模型实测暴露了回避事实问答、危机响应不足与不当隐私承诺。后续增加了会话事实提取、安全优先路由和隐私保护。下面保留原始失败输出，并展示当前后端在固定虚构用例上的实际结果。</p><div id="case-tabs" class="case-tabs" role="tablist" aria-label="工程案例"></div><article class="comparison"><p id="case-question" class="question"></p><div class="comparison-columns"><section><h3>原始适配器实测</h3><p id="case-before"></p><p id="case-note" class="small"></p></section><section><h3>当前应用流程</h3><p id="case-after"></p><p id="case-source" class="small"></p></section></div></article><p class="small">当前结果来自后端固定路由或会话事实回答，不代表模型经过了新一轮训练。原权重保持不变，未声称解决所有复杂风险或隐私识别。</p></section>
+    <section id="evidence" class="wrap section evidence"><div><p class="eyebrow">03 / EVIDENCE</p><h2>代码之外，<br>也有实验记录。</h2><p>原始项目代码、数据和权重已丢失。当前是依据材料重建的新实验，原始成果与重建工程分别标注。</p></div><div class="evidence-body"><dl><div><dt>550 / 76 / 112</dt><dd>重建训练 / 验证 / 独立测试样本数</dd></div><div><dt>8 epoch · T4</dt><dd>免费 Colab 上完成 QLoRA；验证选择第 6 轮适配器</dd></div><div><dt>29 / 30</dt><dd>原始适配器提示词情绪分类；小样本，基座为 30/30</dd></div></dl><p>训练与模型实测已经完成；GPU 常驻服务尚未部署。浏览本页不产生模型调用，也不收集聊天内容。</p><div class="report-links"><a href="reports/FORMAL_RUN.md">训练记录 ↗</a><a href="reports/original-model-results.json">原始模型结果 JSON ↗</a><a href="reports/CONVERSATION_GUARDS.md">后端改进说明 ↗</a></div></div></section>
+    <section class="wrap limitations"><h2>项目边界</h2><p>用于一般情绪支持与工程研究，不替代诊断、治疗或紧急服务。真实账号、付费渠道与多模态输入未实现。会话隔离、SQLite、测试和安全路由是重建新增工程；静态导览不能替代真实服务验收。</p><p id="publish-status">本地预览 · 尚未发布为公开网址</p></section>
+  </main>
+  <footer class="wrap">泡泡树屋 / Bubble Treehouse <span>重建与验证记录 · 2026</span></footer>
+</body>
+</html>

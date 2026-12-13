@@ -1,0 +1,47 @@
+{
+  "source": "Actual displayed Colab FORMAL_TRAINING_COMPLETE output; transcribed, not an original downloaded result file",
+  "notebook_url": "https://colab.research.google.com/drive/1o1VVPdH7L4GkcOyebt7A1SXjTI_45KnZ",
+  "result_summary": {
+    "status": "complete",
+    "completed_utc": "2026-12-12T10:24:21.544919+00:00",
+    "global_step": 552,
+    "epoch": 8.0,
+    "best_checkpoint": "results/checkpoint-414",
+    "best_validation_loss": 1.9224568605422974,
+    "baseline_validation": {
+      "baseline_loss": 2.459559679031372,
+      "baseline_model_preparation_time": 0.031,
+      "baseline_runtime": 22.2299,
+      "baseline_samples_per_second": 3.419,
+      "baseline_steps_per_second": 3.419,
+      "epoch": 0
+    },
+    "training": {
+      "train_runtime": 4037.1397,
+      "train_samples_per_second": 1.09,
+      "train_steps_per_second": 0.137,
+      "train_loss": 1.8512947550718335,
+      "epoch": 8.0
+    },
+    "final_validation_of_best_adapter": {
+      "validation_loss": 1.9224568605422974,
+      "validation_model_preparation_time": 0.031,
+      "validation_runtime": 25.0844,
+      "validation_samples_per_second": 3.03,
+      "validation_steps_per_second": 3.03,
+      "epoch": 8.0
+    },
+    "peak_allocated_gib": 9.41,
+    "original_results_recovered": false,
+    "note": "New reconstruction experiment. No held-out test or clinical evaluation implied."
+  },
+  "archive": {
+    "name": "BubbleTreehouse-formal-550-results.zip",
+    "bytes": 11507298,
+    "sha256": "4d299498dfaacebe8679c87d46c2ee222c88f7cdddd6bfea41a9ce8009d4719d"
+  },
+  "local_backup_destination": "H:\\BubbleTreehouse\\training-results\\formal-550-20261212",
+  "local_archive_download_verified": true,
+  "d_project_cleanup_verified": true,
+  "verification_record": "formal-550-20261212-backup-verification.json"
+}

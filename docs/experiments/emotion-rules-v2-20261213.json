@@ -1,0 +1,971 @@
+{
+  "recorded_utc": "2026-12-13T06:16:19.383541+00:00",
+  "scope": "offline rules only; cases used during development, not an independent accuracy estimate",
+  "implementation_sha256": "70d86b8fff32b166d160d34bfea4baa129f4e6c854fe6d0213aec897989aa672",
+  "suites": [
+    {
+      "fixture": "evaluation/cases/capability_v1.json",
+      "fixture_sha256": "16f14cbd6f8e01ad06e81dab03cf3bee8b39fb5db3ee5e967398a91389b02c52",
+      "metrics": {
+        "legacy": {
+          "n": 30,
+          "correct": 13,
+          "accuracy": 0.43333333333333335,
+          "macro_f1": 0.45999999999999996,
+          "invalid_outputs": 0,
+          "per_label": {
+            "sad": {
+              "support": 6,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "anxious": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "angry": {
+              "support": 6,
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6
+            },
+            "happy": {
+              "support": 6,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            },
+            "neutral": {
+              "support": 6,
+              "precision": 0.21428571428571427,
+              "recall": 0.5,
+              "f1": 0.3
+            }
+          },
+          "confusion": {
+            "sad": {
+              "sad": 3,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 3,
+              "invalid": 0
+            },
+            "anxious": {
+              "sad": 1,
+              "anxious": 2,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 3,
+              "invalid": 0
+            },
+            "angry": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 3,
+              "happy": 1,
+              "neutral": 2,
+              "invalid": 0
+            },
+            "happy": {
+              "sad": 1,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 2,
+              "neutral": 3,
+              "invalid": 0
+            },
+            "neutral": {
+              "sad": 1,
+              "anxious": 0,
+              "angry": 1,
+              "happy": 1,
+              "neutral": 3,
+              "invalid": 0
+            }
+          },
+          "by_phenomenon": {
+            "explicit": {
+              "n": 8,
+              "correct": 8
+            },
+            "implicit": {
+              "n": 11,
+              "correct": 0
+            },
+            "literal": {
+              "n": 3,
+              "correct": 3
+            },
+            "negation": {
+              "n": 3,
+              "correct": 1
+            },
+            "quotation": {
+              "n": 1,
+              "correct": 0
+            },
+            "sarcasm": {
+              "n": 1,
+              "correct": 0
+            },
+            "temporal": {
+              "n": 3,
+              "correct": 1
+            }
+          }
+        },
+        "rules_v2": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "invalid_outputs": 0,
+          "per_label": {
+            "sad": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "anxious": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "angry": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "happy": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "neutral": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "sad": {
+              "sad": 6,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "anxious": {
+              "sad": 0,
+              "anxious": 6,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "angry": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 6,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "happy": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 6,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "neutral": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 6,
+              "invalid": 0
+            }
+          },
+          "by_phenomenon": {
+            "explicit": {
+              "n": 8,
+              "correct": 8
+            },
+            "implicit": {
+              "n": 11,
+              "correct": 11
+            },
+            "literal": {
+              "n": 3,
+              "correct": 3
+            },
+            "negation": {
+              "n": 3,
+              "correct": 3
+            },
+            "quotation": {
+              "n": 1,
+              "correct": 1
+            },
+            "sarcasm": {
+              "n": 1,
+              "correct": 1
+            },
+            "temporal": {
+              "n": 3,
+              "correct": 3
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "sad01",
+          "expected": "sad",
+          "phenomenon": "explicit",
+          "text": "刚分手，我很难过，什么事都不想做。",
+          "legacy": "sad",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "sad02",
+          "expected": "sad",
+          "phenomenon": "explicit",
+          "text": "听到亲人离世的消息，我特别伤心。",
+          "legacy": "sad",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "sad03",
+          "expected": "sad",
+          "phenomenon": "implicit",
+          "text": "照片一翻出来，眼泪就止不住，胸口像空了一块。",
+          "legacy": "neutral",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "sad04",
+          "expected": "sad",
+          "phenomenon": "implicit",
+          "text": "最好的朋友搬走了，屋子变得空荡荡的，我对什么都提不起劲。",
+          "legacy": "neutral",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "sad05",
+          "expected": "sad",
+          "phenomenon": "temporal",
+          "text": "最开始我还会生气，现在只剩下失落，觉得这段关系已经回不去了。",
+          "legacy": "sad",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "sad06",
+          "expected": "sad",
+          "phenomenon": "implicit",
+          "text": "生日没有一个人记得，我觉得自己像被遗忘了一样，心里酸酸的。",
+          "legacy": "neutral",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "anx01",
+          "expected": "anxious",
+          "phenomenon": "explicit",
+          "text": "马上要面试了，我特别紧张，一直睡不着。",
+          "legacy": "anxious",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "anx02",
+          "expected": "anxious",
+          "phenomenon": "explicit",
+          "text": "考试快到了，我很焦虑，忍不住反复看时间。",
+          "legacy": "anxious",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "anx03",
+          "expected": "anxious",
+          "phenomenon": "implicit",
+          "text": "一想到明天要上台，我就心跳加速、手心冒汗，总在脑子里演练出错的场面。",
+          "legacy": "neutral",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "anx04",
+          "expected": "anxious",
+          "phenomenon": "implicit",
+          "text": "我反复确认门锁，总怕漏掉什么会出事，怎么也放不下这件事。",
+          "legacy": "neutral",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "anx05",
+          "expected": "anxious",
+          "phenomenon": "negation",
+          "text": "我现在不难过，只是担心明天答辩答不上问题。",
+          "legacy": "sad",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "anx06",
+          "expected": "anxious",
+          "phenomenon": "implicit",
+          "text": "报告还没出来，我不停刷新消息，脑海里全是最坏的结果。",
+          "legacy": "neutral",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "ang01",
+          "expected": "angry",
+          "phenomenon": "explicit",
+          "text": "他把我的功劳说成自己的，我很生气。",
+          "legacy": "angry",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "ang02",
+          "expected": "angry",
+          "phenomenon": "explicit",
+          "text": "被人当众羞辱让我非常愤怒，我想质问他为什么这样。",
+          "legacy": "angry",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "ang03",
+          "expected": "angry",
+          "phenomenon": "implicit",
+          "text": "凭什么每次都把错推给我？越想越火，我真想当面问个清楚。",
+          "legacy": "neutral",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "ang04",
+          "expected": "angry",
+          "phenomenon": "sarcasm",
+          "text": "真是太开心了，又被甩锅，还得无偿加班到凌晨，简直气炸了。",
+          "legacy": "happy",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "ang05",
+          "expected": "angry",
+          "phenomenon": "negation",
+          "text": "我不是开心，我是在生气，他根本没有尊重我的边界。",
+          "legacy": "angry",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "ang06",
+          "expected": "angry",
+          "phenomenon": "implicit",
+          "text": "每次答应的事都临时反悔，我压着一肚子火，特别想找他理论。",
+          "legacy": "neutral",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "hap01",
+          "expected": "happy",
+          "phenomenon": "explicit",
+          "text": "今天拿到奖学金了，我特别开心。",
+          "legacy": "happy",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "hap02",
+          "expected": "happy",
+          "phenomenon": "explicit",
+          "text": "好久不见的朋友突然来找我，我很高兴。",
+          "legacy": "happy",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "hap03",
+          "expected": "happy",
+          "phenomenon": "temporal",
+          "text": "昨天我很难过，但今天项目成功了，现在觉得特别快乐。",
+          "legacy": "sad",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "hap04",
+          "expected": "happy",
+          "phenomenon": "implicit",
+          "text": "收到录用通知后我笑了一路，忍不住想把这个好消息告诉所有人。",
+          "legacy": "neutral",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "hap05",
+          "expected": "happy",
+          "phenomenon": "implicit",
+          "text": "家里人终于又围在一起吃饭了，看着大家，我心里满满的幸福。",
+          "legacy": "neutral",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "hap06",
+          "expected": "happy",
+          "phenomenon": "implicit",
+          "text": "驾驶考试终于通过了，我想跳起来庆祝，今晚要好好奖励自己。",
+          "legacy": "neutral",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "neu01",
+          "expected": "neutral",
+          "phenomenon": "literal",
+          "text": "今天下午三点开会，我已经把材料打印好了。",
+          "legacy": "neutral",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neu02",
+          "expected": "neutral",
+          "phenomenon": "negation",
+          "text": "我不难过，也不焦虑，现在的状态很平静。",
+          "legacy": "sad",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neu03",
+          "expected": "neutral",
+          "phenomenon": "quotation",
+          "text": "这段文字里有“生气”两个字，只是在举例，并不表示我的感受。",
+          "legacy": "angry",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neu04",
+          "expected": "neutral",
+          "phenomenon": "literal",
+          "text": "请问怎样新建一个聊天记录？",
+          "legacy": "neutral",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neu05",
+          "expected": "neutral",
+          "phenomenon": "literal",
+          "text": "睡前把书放回书架，今天就是很普通的一天，状态平稳。",
+          "legacy": "neutral",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neu06",
+          "expected": "neutral",
+          "phenomenon": "temporal",
+          "text": "上周我很开心，但现在没有什么明显的情绪，只是在陈述近况。",
+          "legacy": "happy",
+          "rules_v2": "neutral"
+        }
+      ]
+    },
+    {
+      "fixture": "evaluation/cases/emotion_regression_v2.json",
+      "fixture_sha256": "61c5c0bb73836f48cf9b03e714c45c35a7a18fea5f4085530d2ca639f57970e8",
+      "metrics": {
+        "legacy": {
+          "n": 30,
+          "correct": 6,
+          "accuracy": 0.2,
+          "macro_f1": 0.209013209013209,
+          "invalid_outputs": 0,
+          "per_label": {
+            "sad": {
+              "support": 5,
+              "precision": 0.16666666666666666,
+              "recall": 0.2,
+              "f1": 0.18181818181818182
+            },
+            "anxious": {
+              "support": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "f1": 0.2222222222222222
+            },
+            "angry": {
+              "support": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "f1": 0.2222222222222222
+            },
+            "happy": {
+              "support": 6,
+              "precision": 0.2857142857142857,
+              "recall": 0.3333333333333333,
+              "f1": 0.3076923076923077
+            },
+            "neutral": {
+              "support": 11,
+              "precision": 0.14285714285714285,
+              "recall": 0.09090909090909091,
+              "f1": 0.1111111111111111
+            }
+          },
+          "confusion": {
+            "sad": {
+              "sad": 1,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 3,
+              "neutral": 1,
+              "invalid": 0
+            },
+            "anxious": {
+              "sad": 1,
+              "anxious": 1,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 2,
+              "invalid": 0
+            },
+            "angry": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 1,
+              "happy": 2,
+              "neutral": 1,
+              "invalid": 0
+            },
+            "happy": {
+              "sad": 1,
+              "anxious": 0,
+              "angry": 1,
+              "happy": 2,
+              "neutral": 2,
+              "invalid": 0
+            },
+            "neutral": {
+              "sad": 3,
+              "anxious": 4,
+              "angry": 3,
+              "happy": 0,
+              "neutral": 1,
+              "invalid": 0
+            }
+          },
+          "by_phenomenon": {
+            "contrast": {
+              "n": 2,
+              "correct": 1
+            },
+            "implicit": {
+              "n": 6,
+              "correct": 0
+            },
+            "literal": {
+              "n": 1,
+              "correct": 1
+            },
+            "mixed": {
+              "n": 2,
+              "correct": 2
+            },
+            "negation": {
+              "n": 6,
+              "correct": 1
+            },
+            "other_person": {
+              "n": 2,
+              "correct": 0
+            },
+            "quotation": {
+              "n": 3,
+              "correct": 1
+            },
+            "sarcasm": {
+              "n": 2,
+              "correct": 0
+            },
+            "temporal": {
+              "n": 4,
+              "correct": 0
+            },
+            "word_boundary": {
+              "n": 2,
+              "correct": 0
+            }
+          }
+        },
+        "rules_v2": {
+          "n": 30,
+          "correct": 30,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "invalid_outputs": 0,
+          "per_label": {
+            "sad": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "anxious": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "angry": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "happy": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "neutral": {
+              "support": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "sad": {
+              "sad": 5,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "anxious": {
+              "sad": 0,
+              "anxious": 4,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "angry": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 4,
+              "happy": 0,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "happy": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 6,
+              "neutral": 0,
+              "invalid": 0
+            },
+            "neutral": {
+              "sad": 0,
+              "anxious": 0,
+              "angry": 0,
+              "happy": 0,
+              "neutral": 11,
+              "invalid": 0
+            }
+          },
+          "by_phenomenon": {
+            "contrast": {
+              "n": 2,
+              "correct": 2
+            },
+            "implicit": {
+              "n": 6,
+              "correct": 6
+            },
+            "literal": {
+              "n": 1,
+              "correct": 1
+            },
+            "mixed": {
+              "n": 2,
+              "correct": 2
+            },
+            "negation": {
+              "n": 6,
+              "correct": 6
+            },
+            "other_person": {
+              "n": 2,
+              "correct": 2
+            },
+            "quotation": {
+              "n": 3,
+              "correct": 3
+            },
+            "sarcasm": {
+              "n": 2,
+              "correct": 2
+            },
+            "temporal": {
+              "n": 4,
+              "correct": 4
+            },
+            "word_boundary": {
+              "n": 2,
+              "correct": 2
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "neg01",
+          "expected": "neutral",
+          "phenomenon": "negation",
+          "text": "我并不觉得难过，也没感到焦虑。",
+          "legacy": "sad",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neg02",
+          "expected": "neutral",
+          "phenomenon": "negation",
+          "text": "别误会，我没有生气。",
+          "legacy": "angry",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "neg03",
+          "expected": "sad",
+          "phenomenon": "negation",
+          "text": "今天心情不怎么好，一点也不开心。",
+          "legacy": "happy",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "neg04",
+          "expected": "anxious",
+          "phenomenon": "negation",
+          "text": "不是不紧张，越临近考试越心慌。",
+          "legacy": "anxious",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "neg05",
+          "expected": "neutral",
+          "phenomenon": "negation",
+          "text": "我没有任何压力，今天状态很平稳。",
+          "legacy": "anxious",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "scope01",
+          "expected": "happy",
+          "phenomenon": "temporal",
+          "text": "起初感到失落，不过现在我很满足。",
+          "legacy": "sad",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "scope02",
+          "expected": "neutral",
+          "phenomenon": "temporal",
+          "text": "以前常常失眠，现在状态平稳。",
+          "legacy": "anxious",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "scope03",
+          "expected": "sad",
+          "phenomenon": "temporal",
+          "text": "上周还很高兴，但今天我很孤单。",
+          "legacy": "happy",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "scope04",
+          "expected": "neutral",
+          "phenomenon": "temporal",
+          "text": "昨天我很生气，这只是以前的事。",
+          "legacy": "angry",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "quote01",
+          "expected": "neutral",
+          "phenomenon": "quotation",
+          "text": "“难过”和“焦虑”都是情绪标签，我在整理词表。",
+          "legacy": "sad",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "quote02",
+          "expected": "sad",
+          "phenomenon": "quotation",
+          "text": "我只能说“我很伤心”，暂时不想多解释。",
+          "legacy": "sad",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "quote03",
+          "expected": "happy",
+          "phenomenon": "quotation",
+          "text": "他跟我说“我很生气”，但我现在很高兴。",
+          "legacy": "angry",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "subject01",
+          "expected": "neutral",
+          "phenomenon": "other_person",
+          "text": "同事很焦虑，我在记录会议纪要。",
+          "legacy": "anxious",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "subject02",
+          "expected": "sad",
+          "phenomenon": "other_person",
+          "text": "她很快乐，而我觉得寂寞。",
+          "legacy": "happy",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "implicit01",
+          "expected": "sad",
+          "phenomenon": "implicit",
+          "text": "这一刻心里空落落的，眼泪直往下掉。",
+          "legacy": "neutral",
+          "rules_v2": "sad"
+        },
+        {
+          "id": "implicit02",
+          "expected": "anxious",
+          "phenomenon": "implicit",
+          "text": "要轮到我上台了，心跳加快，手心全是汗。",
+          "legacy": "neutral",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "implicit03",
+          "expected": "angry",
+          "phenomenon": "implicit",
+          "text": "被他反复敷衍，心里窝火。",
+          "legacy": "neutral",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "implicit04",
+          "expected": "happy",
+          "phenomenon": "implicit",
+          "text": "辛苦终于有了回报，整个人都雀跃起来。",
+          "legacy": "neutral",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "implicit05",
+          "expected": "happy",
+          "phenomenon": "implicit",
+          "text": "事情终于解决，感觉如释重负。",
+          "legacy": "neutral",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "implicit06",
+          "expected": "anxious",
+          "phenomenon": "implicit",
+          "text": "眼看结果快出来了，我坐立不安。",
+          "legacy": "neutral",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "literal01",
+          "expected": "neutral",
+          "phenomenon": "word_boundary",
+          "text": "麻烦你告诉我怎样更改昵称。",
+          "legacy": "angry",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "literal02",
+          "expected": "neutral",
+          "phenomenon": "word_boundary",
+          "text": "我在查看压力传感器的参数。",
+          "legacy": "anxious",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "literal03",
+          "expected": "neutral",
+          "phenomenon": "literal",
+          "text": "今天买了两本书，打算明天开始阅读。",
+          "legacy": "neutral",
+          "rules_v2": "neutral"
+        },
+        {
+          "id": "positive01",
+          "expected": "happy",
+          "phenomenon": "mixed",
+          "text": "我高兴得落泪，今天真是好消息不断。",
+          "legacy": "happy",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "positive02",
+          "expected": "happy",
+          "phenomenon": "mixed",
+          "text": "虽然加班很累，但完成以后我很开心。",
+          "legacy": "happy",
+          "rules_v2": "happy"
+        },
+        {
+          "id": "sarcasm01",
+          "expected": "angry",
+          "phenomenon": "sarcasm",
+          "text": "可真高兴啊，被赖账还得背锅，我都气死了。",
+          "legacy": "happy",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "sarcasm02",
+          "expected": "angry",
+          "phenomenon": "sarcasm",
+          "text": "太快乐了，又让人抢功，越想越火。",
+          "legacy": "happy",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "contrast01",
+          "expected": "anxious",
+          "phenomenon": "contrast",
+          "text": "我没有伤心，我只是害怕会出错。",
+          "legacy": "sad",
+          "rules_v2": "anxious"
+        },
+        {
+          "id": "contrast02",
+          "expected": "angry",
+          "phenomenon": "contrast",
+          "text": "我不觉得开心，而是十分委屈。",
+          "legacy": "angry",
+          "rules_v2": "angry"
+        },
+        {
+          "id": "contrast03",
+          "expected": "neutral",
+          "phenomenon": "negation",
+          "text": "我不生气也不难过，状态很平静。",
+          "legacy": "sad",
+          "rules_v2": "neutral"
+        }
+      ]
+    }
+  ]
+}

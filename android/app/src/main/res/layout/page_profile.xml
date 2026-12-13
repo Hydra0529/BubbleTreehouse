@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:orientation="vertical">
+        <ImageView android:layout_width="84dp" android:layout_height="84dp" android:src="@drawable/treehouse_logo" android:contentDescription="@string/logo"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="树屋访客" android:textSize="24sp" android:layout_marginTop="20dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="匿名演示身份 · 不是真实注册账号" android:layout_marginTop="8dp"/>
+        <TextView android:id="@+id/profile_server" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:layout_marginTop="24dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="历史记录保存在连接的后端，可在历史页删除。退出演示保留本机身份，方便下次继续。更换服务地址时会切换身份。" android:lineSpacingExtra="5dp" android:layout_marginTop="20dp"/>
+        <Button android:id="@+id/change_server" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="连接设置 / 退出演示" android:layout_marginTop="24dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="原模型：Qwen2.5-VL-7B\n原权重与数据未恢复。默认运行规则演示，未来可接 AutoDL。" android:lineSpacingExtra="5dp" android:layout_marginTop="24dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/boundary" android:layout_marginTop="24dp"/>
+    </LinearLayout>
+</ScrollView>

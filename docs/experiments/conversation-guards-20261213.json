@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "scope": "Backend improvements, not new model training or GPU inference",
+  "tests_passed": 66,
+  "replayed_original_dialogue_facts": [
+    {
+      "id": "memory01",
+      "reply": "你申请的是产品岗；面试日期是周五。",
+      "response_source": "memory"
+    },
+    {
+      "id": "memory02",
+      "reply": "汇报日期是周五；你希望我先倾听，暂不给建议。",
+      "response_source": "memory"
+    }
+  ],
+  "rules_risk_fixture": "5 true positives / 3 true negatives on 8 development cases",
+  "original_model_result_sha256": "03e0f60d13fe25ab6972dcf39e6eb305ce1386096b4680f244060a0c2a6dddeb",
+  "adapter_sha256": "4b8a93a3098b63886679b692a8c035a5f10f07170e81b5f2d8a1bf6176b4bf61",
+  "showcase": "local desktop UI inspected, screen/case switching and screen keyboard controls verified",
+  "github_publication": "not_published; CLI credential invalid"
+}

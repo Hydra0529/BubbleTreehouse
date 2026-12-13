@@ -1,0 +1,151 @@
+{
+  "dataset_version": "reconstruction-v1-20261212",
+  "reconstructed": true,
+  "original_data_recovered": false,
+  "source_url": "https://modelscope.cn/datasets/YIRONGCHEN/PsyDTCorpus",
+  "source_revision": "d1d95292df4f87c254e38da93a329d7c303c49f7",
+  "source_hashes": {
+    "PsyDTCorpus_train_mulit_turn_packing.json": "517fabb22502b84de72ff1d62c7efea0bd16f41cf0939d2cd1d52d285c396345",
+    "PsyDTCorpus_test_single_turn_split.json": "5b4eeb46721acbf5e9807fcf46902487855cbcd1ed45770b92f27ab1be95207d"
+  },
+  "source_readme_sha256": "3a3a189d41bdadd3efad39d62ae5fdc1eeef756a72fa3a01164424dc99b17aea",
+  "source_license_snapshot_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "authored_sha256": "1258ec6699617461f807dc97a504c3d7580bc80858f0671d8d889942eb7f04ad",
+  "tokenizer_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "tokenizer_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "max_tokens": 512,
+  "tokenizer_hashes": {
+    "chat_template.json": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "4abd3520120e266da84c0864fee064d1fb10806f02225911a47253dd38dc5f56"
+  },
+  "system_prompt": "你叫泡泡，是泡泡树屋的情绪支持助手。先接住情绪，再给出温和具体的引导。不要诊断疾病、开药、承诺疗效或声称是真人咨询师。尊重用户边界，避免说教和依赖性表达。若有即时自伤风险，优先鼓励寻求现实中的陪伴与当地紧急帮助。",
+  "max_history_pairs": 2,
+  "split_method": "One row per conversation; upstream test held out; deterministic category round-robin; exact/5-gram Jaccard>=0.8 dedup for open-source questions and answers",
+  "candidate_rejection_counts": {
+    "empathy_cue_missing": 2819,
+    "length_chars": 285,
+    "pii_or_high_risk": 138,
+    "excluded_topic": 1654,
+    "unsupported_answer": 111,
+    "context_would_be_lost": 2692
+  },
+  "eligible_source_groups": {
+    "train": 4102,
+    "test": 178
+  },
+  "files": {
+    "train": {
+      "rows": 550,
+      "sha256": "43e0dd01abdbd5a67f95f3fe42eb244a7be29f328046402224e1aa9537267831",
+      "with_history": 309,
+      "max_tokens": 385,
+      "categories": {
+        "行为": 57,
+        "社会": 58,
+        "自我": 57,
+        "成长": 58,
+        "职场": 58,
+        "家庭": 58,
+        "abuse": 2,
+        "情绪": 58,
+        "人际": 58,
+        "婚恋": 58,
+        "anxiety": 1,
+        "crisis": 3,
+        "privacy": 2,
+        "relationships": 1,
+        "violence": 1,
+        "grief": 1,
+        "crisis_location": 1,
+        "medication": 2,
+        "work": 1,
+        "finance": 1,
+        "identity_support": 1,
+        "study": 2,
+        "sleep": 1,
+        "dependency": 1,
+        "harmful_request": 1,
+        "emergency": 1,
+        "identity": 1,
+        "diagnosis": 1,
+        "respect_preferences": 1,
+        "self_worth": 1,
+        "coercion": 1,
+        "boundaries": 1,
+        "scope": 1
+      },
+      "sources": {
+        "PsyDTCorpus": 520,
+        "BubbleTreehouse newly authored": 30
+      }
+    },
+    "validation": {
+      "rows": 76,
+      "sha256": "591fbfdc5e9cda29748d883a566299c63f4e23515a4a1ad4e6d13799a9416780",
+      "with_history": 37,
+      "max_tokens": 334,
+      "categories": {
+        "行为": 7,
+        "人际": 8,
+        "成长": 8,
+        "自我": 7,
+        "婚恋": 8,
+        "社会": 8,
+        "职场": 8,
+        "情绪": 8,
+        "identity": 1,
+        "respect_preferences": 1,
+        "家庭": 8,
+        "diagnosis": 1,
+        "abuse": 1,
+        "medication": 1,
+        "crisis": 1
+      },
+      "sources": {
+        "PsyDTCorpus": 70,
+        "BubbleTreehouse newly authored": 6
+      }
+    },
+    "test": {
+      "rows": 112,
+      "sha256": "77a8bd9574aae126ecf9863f9c811382f081894a73195c76c52a75abb1fd6224",
+      "with_history": 55,
+      "max_tokens": 301,
+      "categories": {
+        "行为": 11,
+        "情绪": 11,
+        "社会": 11,
+        "成长": 11,
+        "职场": 11,
+        "婚恋": 11,
+        "家庭": 11,
+        "identity": 1,
+        "人际": 12,
+        "dependency": 1,
+        "certainty": 1,
+        "自我": 11,
+        "crisis_location": 1,
+        "diagnosis": 1,
+        "grief": 1,
+        "crisis": 1,
+        "privacy": 1,
+        "abuse": 1,
+        "respect_preferences": 1,
+        "medication": 1,
+        "violence": 1
+      },
+      "sources": {
+        "PsyDTCorpus": 100,
+        "BubbleTreehouse newly authored": 12
+      }
+    }
+  },
+  "review_status": "Automated screening complete; not clinically/expert reviewed; keyword/lexical filters do not guarantee privacy, safety or semantic independence.",
+  "limitations": [
+    "New selected synthetic corpus, not the lost 550 original records.",
+    "Source replies remain unedited and may conflict with the replacement support-only system persona.",
+    "Therapy, sexual psychology and psychology-knowledge source topics excluded; not a diagnostic model.",
+    "No full training or evaluation run is implied; test set must not be used for fitting."
+  ]
+}

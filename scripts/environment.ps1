@@ -1,0 +1,12 @@
+$toolsRoot = 'H:\BubbleTreehouseDev'
+$env:JAVA_HOME = (Get-ChildItem "$toolsRoot\jdk" -Directory | Select-Object -First 1).FullName
+$env:ANDROID_HOME = "$toolsRoot\sdk"
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+$env:ANDROID_USER_HOME = "$toolsRoot\android-user"
+$env:ANDROID_AVD_HOME = "$toolsRoot\avd"
+$env:GRADLE_USER_HOME = "$toolsRoot\gradle-cache"
+$env:PIP_CACHE_DIR = "$toolsRoot\pip-cache"
+$env:HF_HOME = "$toolsRoot\huggingface-cache"
+$env:TEMP = "$toolsRoot\tmp"
+$env:TMP = $env:TEMP
+$env:PATH = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$toolsRoot\gradle-8.9\bin;H:\BubbleTreehouse\.venv\Scripts;$env:PATH"
