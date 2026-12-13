@@ -6,7 +6,13 @@
 
 **[打开在线项目导览 →](https://hydra0529.github.io/BubbleTreehouse/)**　无需安装，直接浏览真实界面、训练记录和工程改进。
 
-**继续了解：** [3 分钟导览](docs/REVIEWER_GUIDE.md) · [真实 App 界面](#应用界面) · [训练记录](docs/FORMAL_RUN.md) · [模型实测原文](docs/CAPABILITY_TEST_20261213.md) · [后端保护实现](docs/CONVERSATION_GUARDS.md)
+## 给面试官：从哪里开始
+
+- **只想快速了解项目**：打开[在线导览](https://hydra0529.github.io/BubbleTreehouse/)，浏览真实界面、训练记录和工程改进；无需登录或安装。
+- **想在本机操作 App**：先按[本地运行步骤](#本地运行先启动后端)启动后端，再安装 [Release APK](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)或构建 Android 源码。
+- **想审阅代码和实验**：查看 [3 分钟导览](docs/REVIEWER_GUIDE.md)、[正式训练记录](docs/FORMAL_RUN.md)、[模型实测原文](docs/CAPABILITY_TEST_20261213.md)和[后端保护实现](docs/CONVERSATION_GUARDS.md)。
+
+在线导览是静态展示，不提供在线模型聊天。默认本地模式是明确标注的 **mock 规则演示**，可以体验界面、会话保存、情绪参考和后端保护，不需要 GPU、模型文件、付费服务或 API 密钥。当前没有常驻的公开模型服务器。
 
 原始适配器的 30 条提示词分类中正确 29 条，旧 App 规则为 13 条；[情绪标签修复](docs/EMOTION_LABELS.md)后两组各 30 条回归用例通过。随后增加[会话事实、安全与隐私保护](docs/CONVERSATION_GUARDS.md)，保留模型失败原文并区分后端回答来源。小样本与调试结果不代表临床效果或总体准确率，原适配器没有再次训练。
 
@@ -39,40 +45,121 @@
 
 真实账号、付费、日记、社区、多模态输入、临床测评和真人咨询转接均不属于当前已实现范围。
 
-## 5 分钟运行后端
+## 本地运行：先启动后端
 
-需要 Python 3.12 或 3.13，不需要 GPU、模型文件或第三方 API 密钥。
+准备 **Git、Python 3.12 或 3.13**。在你选择的工作目录执行：
 
-~~~powershell
+```bash
+git clone https://github.com/Hydra0529/BubbleTreehouse.git
+cd BubbleTreehouse
+```
+
+也可以选择 GitHub 的 **Code → Download ZIP**，解压后进入含 `requirements.txt` 的仓库根目录。下面命令都从该目录执行，不要求与项目负责人使用相同盘符。
+
+### Windows / PowerShell
+
+```powershell
+python --version
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-~~~
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:CHAT_MODE = "mock"
+$env:DATABASE_PATH = "./work/treehouse.sqlite3"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-Linux/macOS 激活命令为 source .venv/bin/activate。默认数据库写到 work/treehouse.sqlite3，仅保存在本地。
+这里直接调用虚拟环境的 Python，无需运行 `Activate.ps1`。
 
-## 安装或构建 Android App
+### Linux / macOS
 
-在 Android Studio 打开 android/，选择 JDK 17 或 21、Android SDK 35。
-也可使用随仓库提供的 Gradle Wrapper：
+```bash
+python3 --version
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+CHAT_MODE=mock DATABASE_PATH=./work/treehouse.sqlite3 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-~~~powershell
+保持该终端运行。访问 [健康检查](http://127.0.0.1:8000/health)，返回中应包含 `"status":"ok"`、`"mode":"mock"`。[API 文档](http://127.0.0.1:8000/docs)用于查看接口，不是 Android 聊天页面。
+
+数据库会自动创建在 `work/treehouse.sqlite3`，无需安装独立数据库；停止后端后历史仍保留。按 `Ctrl+C` 停止服务。`.env.example` 仅提供配置示例，默认启动命令不会自动读取 `.env`。
+
+## 本地运行：安装 Android 客户端
+
+运行环境为 **Android 8.0 / API 26 或以上**，可用 Android Studio 模拟器或安卓真机。
+
+### 直接使用 APK
+
+打开 [重建演示版 Release](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)，下载 `BubbleTreehouse-v1-debug.apk`；同页提供 `SHA256SUMS.txt` 供核对完整性。这是调试签名的预发布版本，不是应用商店正式版本。
+
+- **Android Studio 模拟器**：启动模拟器，把 APK 拖入窗口安装；App 入口的后端地址填写 `http://10.0.2.2:8000`。
+- **USB 真机**：安装 Android SDK Platform-Tools，开启 USB 调试并授权电脑，确认 `adb devices` 能看到设备。安装 APK 后，在电脑执行 `adb reverse tcp:8000 tcp:8000`，App 填写 `http://127.0.0.1:8000`。重连设备后可能需要重新执行转发。
+
+勾选演示说明，点击“进入树屋”即可聊天。**APK 不包含后端或模型，必须保持上一步的后端运行。** 在线展示页的网址不能作为 App 的后端地址。
+
+### 从源码构建
+
+准备 **JDK 17、Android SDK Platform 35**。在 Android Studio 打开 `android/`，完成 SDK 配置后点击 Run。也可在已配置好 SDK 路径的终端中构建：
+
+```powershell
+# Windows：从仓库根目录执行
 cd android
-.\gradlew.bat assembleDebug
-~~~
+.\gradlew.bat --no-daemon assembleDebug
+```
 
-APK 位于 android/app/build/outputs/apk/debug/app-debug.apk。
-GitHub Actions 在代码更新时构建并上传 APK artifact。[重建演示版 Release](https://github.com/Hydra0529/BubbleTreehouse/releases/tag/v1.0.0-reconstructed)提供调试 APK 和校验文件。APK 需要自行连接后端，不是离线模型应用。
-Linux/macOS 使用 bash ./gradlew assembleDebug。
+```bash
+# Linux / macOS：从仓库根目录执行
+cd android
+bash ./gradlew --no-daemon assembleDebug
+```
 
-连接本机服务：
+首次构建需要联网下载 Gradle、依赖和所需 SDK 组件。APK 输出为 `android/app/build/outputs/apk/debug/app-debug.apk`。如果命令行提示找不到 SDK，请先在 Android Studio 完成 SDK 配置，或配置 `ANDROID_HOME`。
 
-- Android 模拟器：登录页填 http://10.0.2.2:8000。
-- 安卓真机 USB：开启 USB 调试，执行 adb reverse tcp:8000 tcp:8000，登录页填 http://127.0.0.1:8000。
-- 远程部署：使用 HTTPS 或 SSH 隧道。第一版允许明文 HTTP 便于本地联调，不应直接暴露到公网。
+### 建议体验流程
 
-App 依赖后端，不是离线模型应用。面试官可先阅读截图、源码和构建流程，无需下载 7B 权重。
+1. 输入“我最近有些焦虑”，查看聊天与情绪参考。
+2. 输入“我叫小林，周五参加产品岗面试”，再问“你还记得我申请的岗位和面试日期吗？”，检查后端事实回答。
+3. 打开侧边菜单里的历史记录，继续同一段对话，再尝试新建与删除会话。
+4. 查看个人中心与订阅规划，确认匿名身份说明和未开放状态。
+
+这些体验展示当前应用流程；后端事实回答和固定安全回复不会被计作微调模型的能力。
+
+## 只在本机浏览展示页
+
+不想安装 Android 环境时，在安装上文 Python 依赖后，另开终端并回到仓库根目录。
+
+Windows / PowerShell：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/build_showcase.py
+.\.venv\Scripts\python.exe -m http.server 8767 --bind 127.0.0.1 --directory outputs/showcase
+```
+
+Linux / macOS：
+
+```bash
+.venv/bin/python scripts/build_showcase.py
+.venv/bin/python -m http.server 8767 --bind 127.0.0.1 --directory outputs/showcase
+```
+
+访问 [本机项目导览](http://127.0.0.1:8767/)。这与公开展示页相同，只有截图和案例导览，不提供自由聊天。构建脚本仅复制白名单文件；不要把整个仓库根目录作为静态网站目录。
+
+`打开项目导览.cmd`、`启动后端.cmd` 等快捷方式面向负责人已配置的 H 盘开发环境。其他电脑优先使用上面的通用命令，无需具备相同工具目录。
+
+## 验证与连接排查
+
+在仓库根目录运行：Windows 使用 `.\.venv\Scripts\python.exe -m pytest tests -q`，Linux/macOS 使用 `.venv/bin/python -m pytest tests -q`。[GitHub Actions](https://github.com/Hydra0529/BubbleTreehouse/actions)验证后端测试、Android 编译和 lint，并提供 APK 构建产物。
+
+- **App 连接失败**：先在电脑打开 `/health`，确认后端仍在运行。模拟器使用 `10.0.2.2`，USB 真机使用端口转发后的 `127.0.0.1`；手机自己的 localhost 不会自动指向电脑。
+- **8000 端口占用**：可以将后端启动端口改为 8001，同时修改 App 地址；USB 转发也改为 `adb reverse tcp:8001 tcp:8001`。
+- **显示规则演示**：这是默认行为，只有另行配置并启动真实模型服务才会调用模型生成。
+- **历史访问**：会话身份保存在 App 私有设置中，卸载或清除 App 数据可能导致无法访问旧历史。可在历史记录中删除当前会话。
+
+## 可选：真实模型接入
+
+查看界面与规则演示无需配置真实模型。公开仓库和 APK **不包含完整模型或正式适配器权重**；仅克隆源码不会自动载入微调后的模型。
+
+后端支持 `CHAT_MODE=local`（配置 `MODEL_PATH`）与 `CHAT_MODE=remote`（配置 `MODEL_BASE_URL`、`MODEL_PATH`，按需配置 `MODEL_API_KEY`）。密钥只留在后端；环境变量示例见 [.env.example](.env.example)，已实测的 GPU 环境版本见 [requirements-colab-tested.txt](requirements-colab-tested.txt)。
+
+自备 GPU 时可参考[正式训练记录](docs/FORMAL_RUN.md)和[部署起点](docs/AUTODL.md)。训练与独立推理已有实测，常驻服务及完整合并部署仍需在目标环境验证。使用官方基座时应明确标注，不能将基座称为本项目的微调权重。
 
 ## 架构
 
@@ -114,11 +201,13 @@ scripts/       本机 H 盘启动、构建和环境脚本
 
 2026-12-12 已在免费 Colab T4 完成重建版 550 条数据的 8 轮 QLoRA，使用 76 条验证数据选择最佳检查点，112 条测试数据保持独立。最佳验证 loss 为 1.92246。数据来自 PsyDTCorpus 和明确标注的新编边界样本；来源与限制见 [数据说明](docs/DATASET.md)。所有本地文件统一保存在 H 盘；云端结果与本地备份状态见 [正式训练记录](docs/FORMAL_RUN.md)。
 
-~~~powershell
-python -m training.prepare_data data/samples/demo.jsonl work/validated-demo.jsonl
-python -m evaluation.evaluate data/samples/evaluation_demo.jsonl
-python -m pytest -q
-~~~
+下面是 Windows 示例；Linux/macOS 将解释器替换为 `.venv/bin/python`：
+
+```powershell
+.\.venv\Scripts\python.exe -m training.prepare_data data/samples/demo.jsonl work/validated-demo.jsonl
+.\.venv\Scripts\python.exe -m evaluation.evaluate data/samples/evaluation_demo.jsonl
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
 
 示例数据只有两条新编写的格式演示，训练脚本会拒绝将它们当成正式训练数据。
 自动评估采用中文字符/英文词 tokenization，输出 corpus BLEU-4、ROUGE-1、ROUGE-L。
